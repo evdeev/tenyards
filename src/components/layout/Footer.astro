@@ -1,0 +1,34 @@
+---
+import BrandMark from '../ui/BrandMark.astro';
+import { contacts, schedules, siteData } from '../../data/site';
+import { withBase } from '../../lib/urls';
+
+const range = contacts.find(({ id }) => id === 'range');
+const rangeSchedule = schedules.find(({ id }) => id === 'range');
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-lead">
+      <BrandMark inverse />
+      <p>Демонстрационная версия нового сайта клуба в Измайловском парке.</p>
+    </div>
+    <div>
+      <h2>Разделы</h2>
+      <a href={withBase('/services/')}>Услуги</a>
+      <a href={withBase('/prices/')}>Цены</a>
+      <a href={withBase('/about/')}>О клубе</a>
+      <a href={withBase('/contacts/')}>Контакты</a>
+    </div>
+    <div>
+      <h2>Посещение</h2>
+      {range && <a href={`tel:${range.value}`}>{range.display}</a>}
+      {rangeSchedule && <p>{rangeSchedule.hours}</p>}
+      <a href={siteData.legacyUrl}>Действующий сайт клуба</a>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>Неофициальный демонстрационный проект</span>
+    <span>Данные требуют проверки · 2026</span>
+  </div>
+</footer>

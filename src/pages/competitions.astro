@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TargetGraphic from '../components/ui/TargetGraphic.astro';
+import { siteData } from '../data/site';
+import { withBase } from '../lib/urls';
+---
+
+<BaseLayout title="Соревнования" description="Переход к действующим ресурсам соревнований клуба «Десять Ярдов».">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href={withBase('/')}>Главная</a><span>/</span><span aria-current="page">Соревнования</span></nav>
+    <header class="page-hero"><span class="eyebrow">Календарь · архив · протоколы</span><h1>Соревнования</h1><p class="lead">Архив, регистрация и текущие материалы остаются на действующих ресурсах клуба.</p></header>
+    <section class="section split">
+      <div class="stack"><span class="eyebrow">Действующий ресурс</span><h2>Продолжить на сайте клуба</h2><p class="lead">Демонстрационный сайт не переносит протоколы, списки участников и регистрацию. Это сохраняет существующий рабочий процесс.</p><a class="button" href={siteData.competitionsUrl}>Открыть соревнования</a><p class="muted">Внешняя ссылка ведёт на legacy-сайт клуба.</p></div>
+      <TargetGraphic label={`${siteData.history.firstArchiveYear} / АРХИВ`} />
+    </section>
+  </div>
+</BaseLayout>

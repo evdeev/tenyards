@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { withBase } from '../lib/urls';
+---
+
+<BaseLayout title="Страница не найдена" description="Запрошенная страница не найдена.">
+  <div class="container">
+    <section class="page-hero">
+      <span class="eyebrow">Ошибка 404</span>
+      <h1>Мимо цели</h1>
+      <p class="lead">Такой страницы нет. Вернитесь на главную или выберите услугу в каталоге.</p>
+      <div class="hero-actions">
+        <a class="button" href={withBase('/')}>На главную</a>
+        <a class="button secondary" href={withBase('/services/')}>Услуги</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

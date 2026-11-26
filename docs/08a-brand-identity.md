@@ -1,0 +1,3 @@
+# Brand identity — provisional MVP
+
+Use a horizontal typographic lockup: bold numeral 1 and circular target as 0, then ЯРДОВ and secondary descriptor СТРЕЛКОВЫЙ КЛУБ. Do not write ДЕСЯТЬ beside 10. Full official name remains «Десять Ярдов» in prose and accessible labels. Compact mark 10 for favicon; optional stacked or round variants later. Black #171717 on #F4F3EF, inverse where needed. SVG geometry, readable Cyrillic, no decorative gradients. Prototype logo is a proposal, not an approved replacement for historical emblem. Preserve old emblem as heritage only when permitted. Use Onest or licensed fallback. Check optical alignment and small-size legibility. See brand-concept.svg for schematic reference; improve in implementation without changing core idea.

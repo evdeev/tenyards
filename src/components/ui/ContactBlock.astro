@@ -1,0 +1,27 @@
+---
+import { contacts } from '../../data/site';
+
+interface Props {
+  ids: string[];
+  title?: string;
+  note?: string | undefined;
+}
+
+const { ids, title = 'Договоритесь о посещении', note } = Astro.props;
+const selected = contacts.filter(({ id }) => ids.includes(id));
+---
+
+<aside class="contact-block" id="booking">
+  <span class="eyebrow">Связь с клубом</span>
+  <h2>{title}</h2>
+  {note && <p>{note}</p>}
+  <div class="contact-list">
+    {selected.map((contact) => (
+      <a href={`${contact.type === 'phone' ? 'tel' : 'mailto'}:${contact.value}`}>
+        <small>{contact.label}</small>
+        <strong>{contact.display}</strong>
+      </a>
+    ))}
+  </div>
+  <p class="microcopy">Контакты перенесены с действующего сайта. Для актуальной информации проверьте источник перед визитом.</p>
+</aside>

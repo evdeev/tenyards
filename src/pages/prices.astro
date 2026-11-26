@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PriceList from '../components/ui/PriceList.astro';
+import { getServices } from '../lib/content';
+import { withBase } from '../lib/urls';
+
+const services = await getServices({ publishedOnly: true });
+---
+
+<BaseLayout title="Цены" description="Общий демонстрационный прайс стрелкового клуба «Десять Ярдов».">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href={withBase('/')}>Главная</a><span>/</span><span aria-current="page">Цены</span></nav>
+    <header class="page-hero"><span class="eyebrow">Общий прайс</span><h1>Цены</h1><p class="lead">Все суммы выводятся из тех же данных, что используются на страницах услуг.</p></header>
+    <div class="notice"><strong>Требует подтверждения</strong> Стоимость и условия перенесены с действующего сайта. Уточняйте их у клуба перед посещением.</div>
+    {services.map((service) => <section class="category-block"><div class="section-heading"><div><span class="eyebrow">Услуга</span><h2>{service.data.title}</h2></div><a href={withBase(`/services/${service.data.id}/`)}>Описание</a></div><PriceList service={service} /></section>)}
+  </div>
+</BaseLayout>

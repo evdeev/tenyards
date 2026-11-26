@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceList from '../../components/ui/PriceList.astro';
+import ContactBlock from '../../components/ui/ContactBlock.astro';
+import { getServices, type ServiceEntry } from '../../lib/content';
+import { schedules } from '../../data/site';
+import { withBase } from '../../lib/urls';
+
+export async function getStaticPaths() {
+  const services = await getServices({ publishedOnly: true });
+  return services.map((service) => ({ params: { id: service.data.id }, props: { service } }));
+}
+
+interface Props { service: ServiceEntry }
+const { service } = Astro.props;
+const { Content } = await render(service);
+const schedule = schedules.find(({ id }) => id === service.data.scheduleId);
+---
+
+<BaseLayout title={service.data.title} description={service.data.summary}>
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href={withBase('/')}>Главная</a><span>/</span><a href={withBase('/services/')}>Услуги</a><span>/</span><span aria-current="page">{service.data.title}</span></nav>
+    <header class="page-hero">
+      <span class="eyebrow">{service.data.category === 'training' ? 'Тренировки' : service.data.category === 'recreational' ? 'Стрелковый досуг' : 'Дополнительная услуга'}</span>
+      <h1>{service.data.title}</h1>
+      <p class="lead">{service.data.summary}</p>
+    </header>
+    <div class="notice"><strong>Демонстрационные данные</strong> Цены и условия перенесены с действующего сайта клуба и будут уточняться.</div>
+    <div class="service-detail">
+      <div class="service-main">
+        {service.data.prices.length > 0 || service.data.pricingNote ? <section><div class="section-heading"><div><span class="eyebrow">Тарифы</span><h2>Стоимость и условия</h2></div></div><PriceList service={service} /></section> : null}
+        <section class="prose"><span class="eyebrow">О формате</span><h2>Что важно знать</h2><Content /></section>
+        {service.data.requirements.length > 0 && <section id="equipment"><span class="eyebrow">Перед посещением</span><h2>Условия</h2><ul class="requirements">{service.data.requirements.map((requirement) => <li>{requirement}</li>)}</ul></section>}
+        {schedule && <section><span class="eyebrow">Режим</span><h2>{schedule.label}</h2><div class="data-grid"><div><strong>{schedule.hours}</strong><p>{schedule.note}</p></div><div><strong>Предварительные данные</strong><p>Режим перенесён с действующего сайта и требует проверки перед визитом.</p></div></div></section>}
+        <p><a class="text-link" href={withBase('/services/')}>Смотреть другие услуги</a></p>
+      </div>
+      <ContactBlock ids={service.data.booking.contactIds} note={service.data.booking.note} />
+    </div>
+  </div>
+</BaseLayout>

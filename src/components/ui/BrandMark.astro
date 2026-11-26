@@ -1,0 +1,26 @@
+---
+import { withBase } from '../../lib/urls';
+
+interface Props {
+  inverse?: boolean;
+}
+
+const { inverse = false } = Astro.props;
+---
+
+<a class:list={['brand-mark', { inverse }]} href={withBase('/')} aria-label="Стрелковый клуб «Десять Ярдов», главная">
+  <span class="brand-number" aria-hidden="true"><b>1</b><i><span></span></i></span>
+  <span class="brand-copy"><strong>ЯРДОВ</strong><small>СТРЕЛКОВЫЙ КЛУБ</small></span>
+</a>
+
+<style>
+  .brand-mark { display: inline-flex; align-items: center; gap: .65rem; color: var(--text); text-decoration: none; width: max-content; }
+  .brand-number { display: flex; align-items: center; font-size: 2.4rem; font-weight: 850; line-height: .8; letter-spacing: -.12em; }
+  .brand-number b { font: inherit; }
+  .brand-number i { width: 1.65rem; height: 1.65rem; border: .42rem solid currentColor; border-radius: 50%; display: grid; place-items: center; }
+  .brand-number i span { width: .18rem; height: .18rem; background: currentColor; border-radius: 50%; }
+  .brand-copy { display: grid; line-height: 1; }
+  .brand-copy strong { font-size: 1.15rem; letter-spacing: -.055em; }
+  .brand-copy small { margin-top: .28rem; font-size: .5rem; font-weight: 700; letter-spacing: .15em; }
+  .inverse { color: var(--paper); }
+</style>

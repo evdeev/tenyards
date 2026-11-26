@@ -1,0 +1,20 @@
+---
+interface Props {
+  label?: string;
+  light?: boolean;
+}
+
+const { label = '10 ЯРДОВ', light = false } = Astro.props;
+---
+
+<div class:list={['target-graphic', { light }]} aria-hidden="true">
+  <svg viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice">
+    {Array.from({ length: 12 }, (_, index) => (
+      <circle cx="332" cy="232" r={(index + 1) * 20} fill="none" stroke="currentColor" stroke-width={(index + 1) % 4 === 0 ? 2 : .8} opacity={(index + 1) % 4 === 0 ? .9 : .45} />
+    ))}
+    <circle cx="332" cy="232" r="4" fill="currentColor" />
+    <path d="M0 232H600M332 0V460" stroke="currentColor" opacity=".16" stroke-dasharray="4 8" />
+    <text x="30" y="88" fill="currentColor" font-size="72" font-weight="800" letter-spacing="-6">10</text>
+  </svg>
+  <div class="graphic-caption"><span>ТОЧНОСТЬ / ПРАКТИКА</span><span>{label}</span></div>
+</div>

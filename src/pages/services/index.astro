@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceCard from '../../components/ui/ServiceCard.astro';
+import { getServices } from '../../lib/content';
+import { withBase } from '../../lib/urls';
+
+const services = await getServices({ publishedOnly: true });
+const categories = [
+  { id: 'training', title: 'Тренировки' },
+  { id: 'recreational', title: 'Стрелковый досуг' },
+  { id: 'additional', title: 'Дополнительные услуги' },
+] as const;
+---
+
+<BaseLayout title="Услуги" description="Семь демонстрационных страниц услуг стрелкового клуба «Десять Ярдов».">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href={withBase('/')}>Главная</a><span>/</span><span aria-current="page">Услуги</span></nav>
+    <header class="page-hero"><span class="eyebrow">Каталог</span><h1>Услуги клуба</h1><p class="lead">Выберите формат: первое занятие, самостоятельная практика, досуг или дополнительная услуга.</p></header>
+    <nav class="category-nav" aria-label="Категории услуг">
+      {categories.map((category) => <a href={`#${category.id}`}>{category.title}</a>)}
+    </nav>
+    {categories.map((category) => {
+      const items = services.filter(({ data }) => data.category === category.id);
+      return <section class="category-block" id={category.id}><h2>{category.title}</h2><div class="service-grid">{items.map((service, index) => <ServiceCard service={service} index={index} />)}</div></section>;
+    })}
+  </div>
+</BaseLayout>

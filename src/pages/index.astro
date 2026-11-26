@@ -1,0 +1,104 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TargetGraphic from '../components/ui/TargetGraphic.astro';
+import ServiceCard from '../components/ui/ServiceCard.astro';
+import { getServices } from '../lib/content';
+import { contacts, schedules, siteData } from '../data/site';
+import { withBase } from '../lib/urls';
+
+const services = await getServices({ publishedOnly: true });
+const featured = services.filter(({ data }) => data.featured);
+const additional = services.filter(({ data }) => data.category === 'additional');
+const firstLesson = services.find(({ data }) => data.id === 'training')?.data.prices.find(({ id }) => id === 'first-lesson');
+const range = contacts.find(({ id }) => id === 'range');
+const rangeSchedule = schedules.find(({ id }) => id === 'range');
+---
+
+<BaseLayout title="Главная" description="Демонстрационная версия сайта стрелкового клуба «Десять Ярдов» в Измайловском парке.">
+  <div class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Москва · Измайловский парк</span>
+        <h1>Стрельба<br />из лука.</h1>
+        <p class="lead">Первое знакомство, регулярные занятия, самостоятельная практика и стрелковый досуг.</p>
+        <div class="hero-actions">
+          <a class="button" href={withBase('/services/training/#first-lesson')}>Первое занятие</a>
+          <a class="button secondary" href={withBase('/services/')}>Все услуги</a>
+        </div>
+      </div>
+      <TargetGraphic label="ИЗМАЙЛОВО / МОСКВА" />
+    </section>
+    <div class="fact-band">
+      <div><strong>90 мин</strong><span>Первое занятие</span></div>
+      <div><strong>{firstLesson?.amountRub?.toLocaleString('ru-RU')} ₽</strong><span>Лук или арбалет</span></div>
+      <div><strong>10 / 18 м</strong><span>Стрелковые галереи</span></div>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-heading">
+        <div><span class="eyebrow">Форматы посещения</span><h2>Выберите свой формат</h2></div>
+        <a class="text-link" href={withBase('/services/')}>Весь каталог</a>
+      </div>
+      <div class="service-grid">
+        {featured.map((service, index) => <ServiceCard service={service} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section dark">
+    <div class="container split">
+      <div class="stack">
+        <span class="eyebrow">Первый визит</span>
+        <h2>Начните с тренера</h2>
+        <p class="lead">Для первого занятия с луком или арбалетом собственный инвентарь не нужен. Опубликованный формат — 90 минут по предварительной записи.</p>
+        <a class="button" href={withBase('/services/training/#first-lesson')}>Условия первого занятия</a>
+      </div>
+      <div class="link-rows">
+        <a href={withBase('/services/training/#first-lesson')}><span>Первое занятие</span><b>1 500 ₽</b></a>
+        <a href={withBase('/services/training/#equipment')}><span>Инвентарь</span><b>Включён</b></a>
+        <a href={withBase('/contacts/#booking')}><span>Запись</span><b>По телефону</b></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="stack"><span class="eyebrow">Дополнительные услуги</span><h2>Больше, чем тренировка</h2><p class="lead">Подарки, групповые программы и обслуживание лучного инвентаря.</p></div>
+      <div class="link-rows">
+        {additional.map((service) => <a href={withBase(`/services/${service.data.id}/`)}><span>{service.data.title}</span><b>Подробнее</b></a>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule">
+    <div class="container split">
+      <TargetGraphic light label={`${siteData.history.firstArchiveYear} / АРХИВ`} />
+      <div class="stack">
+        <span class="eyebrow">О клубе</span>
+        <h2>Точность приходит с практикой</h2>
+        <p class="lead">Клуб объединяет начинающих и спортсменов, поддерживает тренировки и сохраняет соревновательную историю.</p>
+        <p class="muted">{siteData.history.note}</p>
+        <a class="text-link" href={withBase('/about/')}>Узнать о клубе</a>
+        <a class="text-link" href={withBase('/competitions/')}>Соревнования и архив</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section rule">
+    <div class="container split">
+      <div class="stack">
+        <span class="eyebrow">Посещение</span>
+        <h2>В Измайловском парке</h2>
+        <p class="lead">{siteData.location.description}</p>
+        <p>{siteData.location.directions.join(' · ')}</p>
+        <a class="text-link" href={withBase('/contacts/#location')}>Как добраться</a>
+      </div>
+      <div class="data-grid">
+        <div><strong>{rangeSchedule?.hours}</strong><p>{rangeSchedule?.label}</p></div>
+        <div><strong>{range?.display}</strong><p>{range?.label}</p></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

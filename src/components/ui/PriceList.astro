@@ -1,0 +1,34 @@
+---
+import type { ServiceEntry } from '../../lib/content';
+import { formatPrice } from '../../lib/format';
+import { withBase } from '../../lib/urls';
+
+interface Props {
+  service: ServiceEntry;
+}
+
+const { service } = Astro.props;
+const prices = [...service.data.prices].sort((a, b) => a.order - b.order);
+---
+
+<div class="price-list">
+  {prices.map((price) => (
+    <article class="price-row" id={price.id}>
+      <div>
+        <h3>{price.title}</h3>
+        <div class="price-meta">
+          {price.durationMinutes && <span>{price.durationMinutes} минут</span>}
+          {price.conditions.map((condition) => <span>{condition}</span>)}
+        </div>
+      </div>
+      <strong>{formatPrice(price)}</strong>
+      {price.verification !== 'confirmed' && <small>По данным действующего сайта, требует подтверждения</small>}
+    </article>
+  ))}
+  {prices.length === 0 && service.data.pricingNote && (
+    <div class="price-row price-note">
+      <h3>{service.data.pricingNote}</h3>
+      <a href={withBase('/contacts/#booking')}>Контакты клуба</a>
+    </div>
+  )}
+</div>

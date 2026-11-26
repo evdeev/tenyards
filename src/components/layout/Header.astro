@@ -1,0 +1,32 @@
+---
+import BrandMark from '../ui/BrandMark.astro';
+import { withBase } from '../../lib/urls';
+
+const pathname = Astro.url.pathname;
+const navigation = [
+  { href: '/services/', label: 'Услуги' },
+  { href: '/prices/', label: 'Цены' },
+  { href: '/competitions/', label: 'Соревнования' },
+  { href: '/about/', label: 'О клубе' },
+  { href: '/contacts/', label: 'Контакты' },
+];
+
+const isCurrent = (href: string) => pathname.endsWith(href) || (href !== '/' && pathname.includes(href));
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <BrandMark />
+    <nav class="desktop-nav" aria-label="Основное меню">
+      {navigation.map((item) => <a href={withBase(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
+    </nav>
+    <a class="button header-cta" href={withBase('/contacts/#booking')}>Связаться</a>
+    <details class="mobile-menu">
+      <summary>Меню</summary>
+      <nav aria-label="Мобильное меню">
+        {navigation.map((item) => <a href={withBase(item.href)} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a>)}
+        <a href={withBase('/contacts/#booking')}>Связаться с клубом</a>
+      </nav>
+    </details>
+  </div>
+</header>

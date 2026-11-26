@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TargetGraphic from '../components/ui/TargetGraphic.astro';
+import { siteData } from '../data/site';
+import { withBase } from '../lib/urls';
+---
+
+<BaseLayout title="О клубе" description="Демонстрационная страница о стрелковом клубе «Десять Ярдов».">
+  <div class="container">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки"><a href={withBase('/')}>Главная</a><span>/</span><span aria-current="page">О клубе</span></nav>
+    <header class="page-hero"><span class="eyebrow">Люди · техника · сообщество</span><h1>О клубе</h1><p class="lead">«Десять Ярдов» — стрелковый клуб в Измайловском парке, где знакомятся со стрельбой, тренируются и участвуют в соревнованиях.</p></header>
+    <section class="section split">
+      <TargetGraphic light label={`${siteData.history.firstArchiveYear} / ПЕРВЫЙ ПРОТОКОЛ`} />
+      <div class="stack">
+        <span class="eyebrow">История</span>
+        <h2>Соревновательная традиция</h2>
+        <p class="lead">Архив клуба содержит протоколы соревнований начиная с 2011 года.</p>
+        <p class="muted">Точный год основания и полная хронология клуба пока не подтверждены. На демонстрационном сайте 2011 год используется только как дата первого доступного протокола.</p>
+        <a class="text-link" href={siteData.competitionsUrl}>Открыть действующий архив</a>
+      </div>
+    </section>
+    <section class="section rule split">
+      <div class="stack"><span class="eyebrow">Миссия</span><h2>Практика и развитие</h2></div>
+      <div class="stack"><p class="lead">В материалах клуба заявлены популяризация стрелкового спорта, обучение детей и взрослых, развитие сообщества и поддержка спортсменов.</p><p class="muted">Текст пересказан по действующему сайту и требует согласования перед официальной публикацией.</p></div>
+    </section>
+    <section class="section rule">
+      <div class="section-heading"><div><span class="eyebrow">Пространство</span><h2>Галереи клуба</h2></div></div>
+      <div class="data-grid">
+        <article><h3>10 метров</h3><p>Галерея для развлекательной стрельбы.</p></article>
+        <article><h3>18 метров</h3><p>Дорожки для самостоятельных занятий по предварительной записи.</p></article>
+        <article><h3>50 метров</h3><p>Площадка РГСУ указана как временно неработающая и не рекламируется как доступная.</p></article>
+        <article><h3>Тренеры</h3><p>Профили и фотографии будут добавлены после получения согласованных материалов.</p></article>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

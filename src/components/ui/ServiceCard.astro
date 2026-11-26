@@ -1,0 +1,26 @@
+---
+import type { ServiceEntry } from '../../lib/content';
+import { formatPrice } from '../../lib/format';
+import { withBase } from '../../lib/urls';
+
+interface Props {
+  service: ServiceEntry;
+  index?: number;
+}
+
+const { service, index = 0 } = Astro.props;
+const firstPrice = [...service.data.prices].sort((a, b) => a.order - b.order)[0];
+---
+
+<article class="service-card">
+  <a href={withBase(`/services/${service.data.id}/`)}>
+    <div class="service-visual" aria-hidden="true">
+      <span>{String(index + 1).padStart(2, '0')}</span>
+      <i></i>
+    </div>
+    <div class="eyebrow">{service.data.category === 'training' ? 'Тренировки' : service.data.category === 'recreational' ? 'Досуг' : 'Дополнительно'}</div>
+    <h3>{service.data.title}</h3>
+    <p>{service.data.summary}</p>
+    <strong>{firstPrice ? formatPrice(firstPrice) : service.data.pricingNote}</strong>
+  </a>
+</article>
