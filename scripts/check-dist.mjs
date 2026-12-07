@@ -33,6 +33,9 @@ for (const file of htmlFiles) {
   const html = readFileSync(file, 'utf8');
   const refs = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
   for (const ref of refs) {
+    // The isolated preview uses a client-side hash router and JS template links.
+    // Keep checking its literal external/local resource paths; route behavior is tested in a browser.
+    if (relative(root, file).replaceAll('\\', '/') === 'preview/index.html' && (ref.startsWith('#') || ref.includes('${'))) continue;
     if (/^(?:https?:|mailto:|tel:|data:)/.test(ref)) continue;
     const [rawPath, anchor] = ref.split('#');
     const currentUrl = `/${relative(root, file).replaceAll('\\', '/').replace(/index\.html$/, '')}`;
